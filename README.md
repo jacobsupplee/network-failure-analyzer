@@ -57,35 +57,42 @@ Open **Example Scenarios**, select a scenario, and click **Run Example Scenario*
 
 The example scenarios and much of the analysis functionality can run on other operating systems. The full live collection workflow is designed for Windows.
 
-## Run locally
+## Run locally (Windows)
 
-Clone the repository and open the project directory:
+You do not need Git, a code editor, or Command Prompt to run the application.
 
-```powershell
-git clone https://github.com/jacobsupplee/network-failure-analyzer.git
-cd network-failure-analyzer
-```
+### 1. Install Python
 
-Create and activate a virtual environment:
+Download and install Python 3.10 or newer from [python.org](https://www.python.org/downloads/).
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+During installation, select **Add Python to PATH**.
 
-Install the project dependencies:
+### 2. Download the project
 
-```powershell
-python -m pip install -r dependencies.txt
-```
+1. Open this repository on GitHub.
+2. Click the green **Code** button.
+3. Select **Download ZIP**.
+4. Extract the downloaded ZIP file.
 
-Start the application:
+### 3. Launch the application
 
-```powershell
-python -m streamlit run application.py
-```
+1. Open the extracted `network-failure-analyzer` folder.
+2. Double-click **`run.bat`**.
+3. The first launch automatically creates the Python environment and installs the required packages. This may take a few minutes.
+4. When setup finishes, Network Failure Analyzer starts and opens in your web browser.
 
-Streamlit will display a local URL to open in your browser. The application opens to a neutral home page; no diagnostic checks run until you select a tool and initiate an action.
+**If Windows blocks `run.bat`:** Right-click the downloaded ZIP file, select **Properties**, check **Unblock** under **Security**, and click **Apply**. Extract the ZIP again, then run `run.bat`.
+
+Keep the command window open while using the application. Closing it or pressing **Ctrl+C** stops the application.
+
+On later launches, simply double-click `run.bat` again. The setup steps are skipped once the environment and dependencies have been installed.
+
+### Troubleshooting
+
+- **Python was not found:** Install Python 3.10 or newer and make sure **Add Python to PATH** is selected. Close and reopen File Explorer, then double-click `run.bat` again.
+- **Setup or package installation fails:** Check your internet connection and run `run.bat` again.
+- **The application does not open in your browser:** Look for the local address printed in the command window (usually `http://localhost:8501`) and open it manually.
+- **The application window closes unexpectedly:** Double-click `run.bat` again and review the error message shown in the command window.
 
 ## Run the tests
 
@@ -104,6 +111,7 @@ network-failure-analyzer/
 ├── application.py
 ├── dependencies.txt
 ├── requirements.txt
+├── run.bat
 ├── scenarios/
 ├── src/
 │   ├── analyzers/
@@ -115,7 +123,6 @@ network-failure-analyzer/
 │   ├── diagnostic_report.py
 │   ├── incidents.py
 │   ├── network_baseline.py
-│   ├── playbooks.py
 │   └── scan_history.py
 ├── tests/
 └── .github/
